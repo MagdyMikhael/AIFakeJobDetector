@@ -1,0 +1,12 @@
+PySide6
+pillow
+sqlalchemy
+easyocr
+opencv-python
+numpy
+imagehash
+sentence-transformers
+torch
+torchvision
+transformers
+pyinstaller
