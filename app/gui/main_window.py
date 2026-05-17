@@ -14,6 +14,8 @@ from PySide6.QtWidgets import (
     QMessageBox
 )
 
+import torch
+
 from PySide6.QtGui import QPixmap
 from PySide6.QtCore import Qt, QThread
 
@@ -34,6 +36,9 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        gpu_status = "GPU Enabled" if torch.cuda.is_available() else "CPU Mode"
+
+        self.status_label = QLabel(gpu_status)
         # ==================================================
         # SERVICES
         # ==================================================
@@ -175,8 +180,14 @@ class MainWindow(QMainWindow):
             self.image_label
         )
 
+        gpu_status = (
+            "GPU Enabled"
+            if torch.cuda.is_available()
+            else "CPU Mode"
+        )
+
         self.status_label = QLabel(
-            "Ready"
+            gpu_status
         )
 
         self.left_layout.addWidget(

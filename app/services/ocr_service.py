@@ -1,13 +1,15 @@
 import easyocr
-
+import cv2
+import numpy as np
+import torch
 
 class OCRService:
 
     def __init__(self):
 
         self.reader = easyocr.Reader(
-            ['en'],
-            gpu=False
+            ['en', 'ar'],
+            gpu=torch.cuda.is_available()
         )
 
     def extract_text(self, image_path):
